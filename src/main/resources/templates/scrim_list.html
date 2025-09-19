@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>スクリム記録一覧</title>
+</head>
+<body>
+    <h1>スクリム記録一覧</h1>
+    <table border="1">
+        <tr>
+            <th>日時</th>
+            <th>敵チーム名</th>
+            <th>ランク</th>
+            <th>マップ</th>
+            <th>勝敗</th>
+            <th>メモ</th>
+        </tr>
+        <tr th:each="record : ${records}">
+            <td th:text="${record.dateTime}"></td>
+            <td th:text="${record.enemyTeamName}"></td>
+            <td th:text="${record.enemyTeamRank}"></td>
+            <td th:text="${record.mapName}"></td>
+            <td th:text="${record.win} ? '勝ち' : '負け'"></td>
+            <td th:text="${record.feedback}"></td>
+        </tr>
+    </table>
+    <a th:href="@{/scrim}">記録追加フォームへ戻る</a>
+</body>
+</html>

@@ -1,0 +1,6 @@
+com\example\bot\ScrimRecordRepository.class
+com\example\bot\BotMain.class
+com\example\bot\ScrimRecord.class
+com\example\bot\BotMain$BotListener.class
+com\example\bot\ScrimController.class
+com\example\bot\BotApplication.class

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>スクリム記録追加</title>
+</head>
+<body>
+    <h1>スクリム記録追加フォーム</h1>
+    <form th:action="@{/scrim/add}" method="post">
+        <label>敵チーム名: <input type="text" name="enemyTeamName" required></label><br>
+        <label>敵チームランク:
+            <select name="enemyTeamRank" th:each="rank : ${rankOptions}" th:value="${rank}" th:text="${rank}"></select>
+        </label><br>
+        <label>マップと勝敗:</label><br>
+        <div th:each="map : ${mapOptions}">
+            <input type="checkbox" name="maps" th:value="${map}"> <span th:text="${map}"></span>
+            <select name="results">
+                <option value="勝ち">勝ち</option>
+                <option value="負け">負け</option>
+            </select><br>
+        </div>
+        <label>メモ:<br>
+            <textarea name="memo" rows="3" cols="40"></textarea>
+        </label><br>
+        <button type="submit">記録追加</button>
+    </form>
+    <div th:if="${message}">
+        <p th:text="${message}"></p>
+    </div>
+    <a th:href="@{/scrim/list}">記録一覧を見る</a>
+</body>
+</html>
